@@ -1,0 +1,12 @@
+[project]
+requires-python = ">=3.10"
+authors = [
+    { name = "Benjamin Beaurain", email = "beaurainbenjamin1@gmail.com" },
+]
+version = "0.1.0"
+dependencies = [
+    "pandas>=2.3.3"
+    "requests>=2.32.5"
+    "matplotlib>=3.10.8"
+    "numpy>=2.2.6"
+]

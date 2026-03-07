@@ -7,7 +7,7 @@
 #   By: bbeaurai <bbeaurai@student.42lehavre.fr>     +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/03/06 10:34:09 by bbeaurai            #+#    #+#            #
-#   Updated: 2026/03/07 11:09:07 by bbeaurai           ###   ########.fr      #
+#   Updated: 2026/03/07 11:29:49 by bbeaurai           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -28,7 +28,7 @@ def test_if_envir() -> bool:
         return
 
 
-def main():
+def main() -> None:
     test: bool = test_if_envir()
     try:
         # Si test_if_envir() renvoie False, nous ne sommes pas dans un EnVir.
@@ -65,12 +65,13 @@ def main():
 
             # affiche la liste de tous les paquets installés pour PY
             location: List[str] = site.getsitepackages()
-            print(location)
             print("Package installation path:")
+            # location[0] correspond au site-packages
             print(location[0])
 
         else:
-            raise AttributeError("something didn't work!")
+            raise AttributeError("test_if_envir() does not "
+                                 "return a Boolean value")
     except (AttributeError, TypeError, ImportError, NameError) as e:
         print("Error:", e)
         return
