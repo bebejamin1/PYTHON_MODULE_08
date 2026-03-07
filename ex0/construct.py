@@ -7,7 +7,7 @@
 #   By: bbeaurai <bbeaurai@student.42lehavre.fr>     +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/03/06 10:34:09 by bbeaurai            #+#    #+#            #
-#   Updated: 2026/03/07 11:05:26 by bbeaurai           ###   ########.fr      #
+#   Updated: 2026/03/07 11:09:07 by bbeaurai           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -63,7 +63,9 @@ def main():
             print("Safe to install packages without affecting "
                   "the global system." + "\n")
 
+            # affiche la liste de tous les paquets installés pour PY
             location: List[str] = site.getsitepackages()
+            print(location)
             print("Package installation path:")
             print(location[0])
 
