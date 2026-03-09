@@ -1,12 +1,21 @@
+[tool.poetry]
+package-mode = false
+
 [project]
-requires-python = ">=3.10"
-authors = [
-    { name = "Benjamin Beaurain", email = "beaurainbenjamin1@gmail.com" },
-]
+name = "loadingproject"
 version = "0.1.0"
-dependencies = [
-    "pandas>=2.3.3"
-    "requests>=2.32.5"
-    "matplotlib>=3.10.8"
-    "numpy>=2.2.6"
+description = ""
+authors = [
+    {name = "Benjamin Beaurain"}
 ]
+requires-python = ">=3.10"
+dependencies = [
+    "pandas (>=2.3.3)",
+    "requests (>=2.32.5)",
+    "matplotlib (>=3.10.8)",
+    "numpy (>=2.2.6)"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

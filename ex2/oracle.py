@@ -7,22 +7,13 @@
 #   By: bbeaurai <bbeaurai@student.42lehavre.fr>     +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/03/08 13:36:41 by bbeaurai            #+#    #+#            #
-#   Updated: 2026/03/08 16:17:25 by bbeaurai           ###   ########.fr      #
+#   Updated: 2026/03/09 09:41:24 by bbeaurai           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
-# Vous devez utiliser la bibliothèque python-dotenv
-# pour charger les variables d'environnement
-
-# • Charge la configuration à partir des variables d'environnement
-# • Utilise un fichier .env pour les paramètres de développement
-# • Présente différentes configurations pour le développement/la production
-# • Inclut une gestion appropriée des erreurs en cas de configuration manquante
-# • Montre comment protéger les secrets
-
-# os, sys, python-dotenv modules, file operations
 
 from typing import Dict
+import sys
 
 green = "\033[32m\033[1m\033[1m"
 red = "\033[31m\033[5m\033[1m"
@@ -39,14 +30,22 @@ def main(config: Dict[str, str]) -> None:
     # =========================================================================
 
     try:
+        if (sys.prefix == sys.base_prefix):
+            raise AttributeError()
         from dotenv import load_dotenv  # noqa
-    except ModuleNotFoundError:
-        print("\n" + f"{red}[ERROR]{reset} The module dotenv not installed")
+
+    except AttributeError:
+        print("\n" + f"{red}[ERROR]{reset} Not in Virtual environment")
         print("\n" + f"{blue}# Trying out:" + "\n"
               f"# Create your virtual environment{reset}" + "\n"
               f"{brown}$ python3 -m venv matrix_env" + "\n"
               f"$ source matrix_env/bin/activate{reset}" + "\n"
               f"{blue}# and install dotenv{reset}" + "\n"
+              f"{brown}$ pip install python-dotenv{reset}" + "\n")
+        exit()
+    except ModuleNotFoundError:
+        print("\n" + f"{red}[ERROR]{reset} The module dotenv not installed")
+        print("\n" + f"{blue}# Install dotenv{reset}" + "\n"
               f"{brown}$ pip install python-dotenv{reset}" + "\n")
         exit()
 

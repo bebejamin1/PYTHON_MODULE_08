@@ -7,7 +7,7 @@
 #   By: bbeaurai <bbeaurai@student.42lehavre.fr>     +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/03/06 10:34:09 by bbeaurai            #+#    #+#            #
-#   Updated: 2026/03/07 11:29:49 by bbeaurai           ###   ########.fr      #
+#   Updated: 2026/03/09 10:13:27 by bbeaurai           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -15,6 +15,12 @@
 from typing import List
 
 import sys
+
+green = "\033[32m\033[1m\033[1m"
+red = "\033[31m\033[5m\033[1m"
+brown = "\033[0;33m"
+blue = "\033[38;5;67m"
+reset = "\033[0m"
 
 
 # méthode pour vérifier si mon système se trouve dans un environnement virtuel
@@ -38,15 +44,15 @@ def main() -> None:
             print("Current Python:", sys.executable)
             print("Virtual Environment: None detected" + "\n")
 
-            print("WARNING: You're in the global environment!")
+            print(f"{red}WARNING:{reset} You're in the global environment!")
             print("The machines can see everything you install" + "\n")
-            print("To enter the construc, run:" + "\n"
-                  "python3 -m venv matrix_env" + "\n"
-                  "source matrix_env/bin/activate # On Unix" + "\n"
-                  "matrix_env" + "\n"
-                  "Scripts" + "\n"
-                  "activate # On Windows")
-            print("Then run this program again.")
+            print(f"{brown}# To enter the construc, run:{reset}" + "\n"
+                  f"{blue}$ python3 -m venv matrix_env" + "\n"
+                  f"$ source matrix_env/bin/activate {brown}# On Unix\n"
+                  f"{reset}(matrix_env) ➜   " + "\n"
+                  f"{brown}# Scripts" + "\n"
+                  f"{blue}$ activate {brown}# On Windows{reset}")
+            print("\n" + "Then run this program again.")
 
         elif (test is True):
             import os
